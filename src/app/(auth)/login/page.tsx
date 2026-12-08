@@ -8,14 +8,7 @@ import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { MessageSquare, UsersRound } from "lucide-react";
+import { MessageSquare } from "lucide-react";
 
 // `useSearchParams` opts the component out of static prerendering
 // unless it sits under a Suspense boundary. We split the form into
@@ -84,40 +77,62 @@ function LoginPageInner() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <Card className="w-full max-w-md border-border bg-card">
-        <CardHeader className="items-center text-center">
-          <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
-            {inviteToken ? (
-              <UsersRound className="h-6 w-6 text-primary" />
-            ) : (
-              <MessageSquare className="h-6 w-6 text-primary" />
-            )}
+    <div className="flex min-h-screen bg-background">
+      {/* Left branding panel */}
+      <div className="hidden lg:flex lg:w-1/2 flex-col justify-between bg-primary p-12">
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20">
+            <MessageSquare className="h-5 w-5 text-white" />
           </div>
-          <CardTitle className="text-xl text-foreground">
+          <span className="text-xl font-bold text-white">WaCRM</span>
+        </div>
+        <div>
+          <h1 className="text-4xl font-bold text-white leading-tight mb-4">
+            Manage all your WhatsApp conversations in one place
+          </h1>
+          <p className="text-white/70 text-lg">
+            Shared inbox, contacts, pipelines, broadcasts and automations — all powered by the official WhatsApp Business API.
+          </p>
+        </div>
+        <div className="flex gap-6 text-white/60 text-sm">
+          <span>✓ Shared Inbox</span>
+          <span>✓ Broadcasts</span>
+          <span>✓ Automations</span>
+        </div>
+      </div>
+
+      {/* Right form panel */}
+      <div className="flex flex-1 flex-col items-center justify-center px-6 py-12">
+        <div className="w-full max-w-sm">
+          {/* Mobile logo */}
+          <div className="flex items-center gap-2 mb-8 lg:hidden">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary">
+              <MessageSquare className="h-5 w-5 text-primary-foreground" />
+            </div>
+            <span className="text-lg font-bold text-foreground">WaCRM</span>
+          </div>
+
+          <h2 className="text-2xl font-bold text-foreground mb-1">
             {inviteToken ? t('titleAccept') : t('titleWelcome')}
-          </CardTitle>
-          <CardDescription className="text-muted-foreground">
-            {inviteToken
-              ? t('descAccept')
-              : t('descWelcome')}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
+          </h2>
+          <p className="text-muted-foreground text-sm mb-8">
+            {inviteToken ? t('descAccept') : t('descWelcome')}
+          </p>
+
           <form onSubmit={handleLogin} className="flex flex-col gap-4">
             {linkErrorMessage && !error && (
-              <div className="rounded-lg border border-amber-500/20 bg-amber-500/10 px-4 py-3 text-sm text-amber-300">
+              <div className="rounded-lg border border-amber-500/20 bg-amber-50 px-4 py-3 text-sm text-amber-700">
                 {linkErrorMessage}
               </div>
             )}
             {error && (
-              <div className="rounded-lg border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-400">
+              <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
                 {error}
               </div>
             )}
 
-            <div className="flex flex-col gap-2">
-              <Label htmlFor="email" className="text-muted-foreground">
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="email" className="text-sm font-medium text-foreground">
                 {t('emailLabel')}
               </Label>
               <Input
@@ -127,14 +142,19 @@ function LoginPageInner() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="border-border bg-muted text-foreground placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-primary/20"
+                className="h-11 border-border bg-background text-foreground placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-primary/20"
               />
             </div>
 
-            <div className="flex flex-col gap-2">
-              <Label htmlFor="password" className="text-muted-foreground">
-                {t('passwordLabel')}
-              </Label>
+            <div className="flex flex-col gap-1.5">
+              <div className="flex items-center justify-between">
+                <Label htmlFor="password" className="text-sm font-medium text-foreground">
+                  {t('passwordLabel')}
+                </Label>
+                <Link href="/forgot-password" className="text-xs text-primary hover:text-primary/80">
+                  {t('forgotPassword')}
+                </Link>
+              </div>
               <Input
                 id="password"
                 type="password"
@@ -142,21 +162,14 @@ function LoginPageInner() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="border-border bg-muted text-foreground placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-primary/20"
+                className="h-11 border-border bg-background text-foreground placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-primary/20"
               />
-              {/* Below the input so Tab goes email -> password -> link. */}
-              <Link
-                href="/forgot-password"
-                className="self-end text-sm text-primary hover:text-primary/80"
-              >
-                {t('forgotPassword')}
-              </Link>
             </div>
 
             <Button
               type="submit"
               disabled={loading}
-              className="mt-2 h-10 w-full bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
+              className="mt-1 h-11 w-full bg-primary text-primary-foreground hover:bg-primary/90 font-semibold disabled:opacity-50"
             >
               {loading ? t('signingIn') : t('signIn')}
             </Button>
@@ -165,18 +178,14 @@ function LoginPageInner() {
           <p className="mt-6 text-center text-sm text-muted-foreground">
             {t('noAccount')}{" "}
             <Link
-              href={
-                inviteToken
-                  ? `/signup?invite=${encodeURIComponent(inviteToken)}`
-                  : "/signup"
-              }
-              className="text-primary hover:text-primary/80"
+              href={inviteToken ? `/signup?invite=${encodeURIComponent(inviteToken)}` : "/signup"}
+              className="font-medium text-primary hover:text-primary/80"
             >
               {t('createAccount')}
             </Link>
           </p>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     </div>
   );
 }

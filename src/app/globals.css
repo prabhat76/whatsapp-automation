@@ -91,39 +91,6 @@
 /* ---- MODE: neutral surfaces ---- */
 
 :root,
-html[data-mode="dark"] {
-  --background: oklch(0.13 0.01 260);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.18 0.01 260);
-  --card-2: oklch(0.205 0.01 260);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.18 0.01 260);
-  --popover-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.22 0.01 260);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.22 0.01 260);
-  --muted-foreground: oklch(0.65 0.01 260);
-  --accent: oklch(0.22 0.01 260);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.28 0.01 260);
-  --input: oklch(0.28 0.01 260);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.16 0.01 260);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.22 0.01 260);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.28 0.01 260);
-  --status-good: #0ca30c;
-  --status-warning: #fab219;
-  --status-serious: #ec835a;
-  --status-critical: #e05252;
-}
-
 html[data-mode="light"] {
   --background: oklch(0.99 0.002 260);
   --foreground: oklch(0.21 0.01 260);
@@ -145,7 +112,7 @@ html[data-mode="light"] {
   --chart-3: oklch(0.7 0.06 260);
   --chart-4: oklch(0.8 0.04 260);
   --chart-5: oklch(0.87 0.03 260);
-  --radius: 0.625rem;
+  --radius: 0.75rem;
   --sidebar: oklch(0.985 0.002 260);
   --sidebar-foreground: oklch(0.21 0.01 260);
   --sidebar-accent: oklch(0.96 0.004 260);
@@ -157,9 +124,58 @@ html[data-mode="light"] {
   --status-critical: #c43232;
 }
 
+html[data-mode="dark"] {
+  --background: oklch(0.13 0.03 220);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.17 0.03 220);
+  --card-2: oklch(0.2 0.03 220);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.17 0.03 220);
+  --popover-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.21 0.03 220);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.21 0.03 220);
+  --muted-foreground: oklch(0.65 0.02 220);
+  --accent: oklch(0.21 0.03 220);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.27 0.03 220);
+  --input: oklch(0.27 0.03 220);
+  --chart-2: oklch(0.556 0.02 220);
+  --chart-3: oklch(0.439 0.02 220);
+  --chart-4: oklch(0.371 0.02 220);
+  --chart-5: oklch(0.269 0.02 220);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.15 0.03 220);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.21 0.03 220);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.27 0.03 220);
+  --status-good: #0ca30c;
+  --status-warning: #fab219;
+  --status-serious: #ec835a;
+  --status-critical: #e05252;
+}
+
+
+
 /* ---- ACCENT: primary color ---- */
 
 :root,
+html[data-theme="emerald"] {
+  --primary: oklch(0.52 0.19 145);
+  --primary-foreground: oklch(0.985 0 0);
+  --primary-hover: oklch(0.58 0.18 145);
+  --primary-soft: oklch(0.52 0.19 145 / 0.12);
+  --primary-soft-2: oklch(0.52 0.19 145 / 0.22);
+  --ring: oklch(0.52 0.19 145);
+  --chart-1: oklch(0.52 0.19 145);
+  --chart-2: oklch(0.65 0.15 210);
+  --sidebar-primary: oklch(0.52 0.19 145);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-ring: oklch(0.52 0.19 145);
+}
+
 html[data-theme="violet"] {
   --primary: oklch(0.526 0.247 293);
   --primary-foreground: oklch(0.985 0 0);
@@ -229,6 +245,21 @@ html[data-theme="rose"] {
   --sidebar-ring: oklch(0.645 0.22 16);
 }
 
+/* FN Concepts — Green primary, sky-blue accent chart */
+html[data-theme="fn-concepts"] {
+  --primary: oklch(0.6 0.18 145);
+  --primary-foreground: oklch(0.985 0 0);
+  --primary-hover: oklch(0.66 0.17 145);
+  --primary-soft: oklch(0.6 0.18 145 / 0.12);
+  --primary-soft-2: oklch(0.6 0.18 145 / 0.22);
+  --ring: oklch(0.6 0.18 145);
+  --chart-1: oklch(0.6 0.18 145);
+  --chart-2: oklch(0.65 0.15 210);
+  --sidebar-primary: oklch(0.6 0.18 145);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-ring: oklch(0.6 0.18 145);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -242,4 +273,75 @@ html[data-theme="rose"] {
   html {
     @apply font-sans;
   }
+
+  /* Smooth scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-border;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/40;
+  }
+
+  /* Page fade-in on load */
+  body {
+    animation: page-in 0.25s ease-out both;
+  }
+
+  /* Smooth color/bg transitions everywhere */
+  *, *::before, *::after {
+    transition-property: background-color, border-color, color, box-shadow, opacity;
+    transition-duration: 150ms;
+    transition-timing-function: ease;
+  }
+  /* Don't override transform transitions set explicitly */
+  [class*="transition-"], [class*="animate-"] {
+    transition-property: revert;
+  }
+}
+
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--primary); }
+  50%       { box-shadow: 0 0 12px 2px color-mix(in oklch, var(--primary) 40%, transparent); }
+}
+
+/* Utility classes */
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in oklch, var(--primary-foreground) 15%, transparent) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 2.5s ease-in-out infinite;
+}
+
+.card-hover {
+  transition: transform 200ms ease, box-shadow 200ms ease !important;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -4px color-mix(in oklch, var(--primary) 15%, transparent),
+              0 2px 8px -2px color-mix(in oklch, var(--foreground) 8%, transparent);
 }
