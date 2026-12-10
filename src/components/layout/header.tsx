@@ -48,22 +48,23 @@ export function Header({ onOpenSidebar }: HeaderProps) {
     "U";
 
   return (
-    <header className="flex h-16 shrink-0 items-center justify-between gap-4 border-b border-border bg-card/80 backdrop-blur-md px-4 lg:px-6 sticky top-0 z-20">
+    <header className="sticky top-0 z-20 flex h-[76px] shrink-0 items-center justify-between gap-4 border-b-2 border-b-primary/60 bg-card/95 px-4 shadow-sm backdrop-blur-md lg:px-6">
       {/* Left */}
       <div className="flex min-w-0 items-center gap-3">
         <button
           type="button"
           onClick={onOpenSidebar}
           aria-label={t("openMenu")}
-          className="flex h-9 w-9 items-center justify-center rounded-xl text-muted-foreground hover:bg-muted hover:text-foreground transition-colors lg:hidden"
+          className="flex h-9 w-9 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary lg:hidden"
         >
           <Menu className="h-5 w-5" />
         </button>
+        <span className="h-8 w-1 shrink-0 rounded-full bg-primary" aria-hidden />
         <div className="flex flex-col leading-none">
-          <h1 className="text-base font-bold text-foreground capitalize">
+          <h1 className="text-base font-bold capitalize tracking-tight text-foreground">
             {t(titleKey as string)}
           </h1>
-          <p className="text-xs text-muted-foreground hidden sm:block">
+          <p className="mt-1 text-xs text-muted-foreground hidden sm:block">
             {new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}
           </p>
         </div>
@@ -74,7 +75,7 @@ export function Header({ onOpenSidebar }: HeaderProps) {
         {/* Search button */}
         <button
           type="button"
-          className="hidden sm:flex h-9 w-9 items-center justify-center rounded-xl text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+          className="hidden h-9 w-9 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary sm:flex"
           aria-label="Search"
         >
           <Search className="h-4 w-4" />
@@ -83,14 +84,14 @@ export function Header({ onOpenSidebar }: HeaderProps) {
         {/* Notifications */}
         <Link
           href="/notifications"
-          className="relative flex h-9 w-9 items-center justify-center rounded-xl text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+          className="relative flex h-9 w-9 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
           aria-label="Notifications"
         >
           <Bell className="h-4 w-4" />
 
         </Link>
 
-        <ModeToggle />
+        <ModeToggle className="hover:bg-primary/10 hover:text-primary" />
 
         {/* Divider */}
         <div className="h-6 w-px bg-border mx-1" />
@@ -98,10 +99,10 @@ export function Header({ onOpenSidebar }: HeaderProps) {
         {/* Avatar dropdown */}
         <DropdownMenu>
           <DropdownMenuTrigger
-            className="flex items-center gap-2.5 rounded-xl px-2 py-1.5 transition-colors hover:bg-muted focus:outline-none data-popup-open:bg-muted"
+            className="flex items-center gap-2.5 rounded-xl px-2 py-1.5 transition-colors hover:bg-primary/10 focus:outline-none data-popup-open:bg-primary/10"
             aria-label={t("openAccountMenu")}
           >
-            <Avatar className="size-8 ring-2 ring-primary/20">
+            <Avatar className="size-8 ring-2 ring-primary/30">
               {profile?.avatar_url && (
                 <AvatarImage src={profile.avatar_url} alt={profile.full_name ?? ""} />
               )}
