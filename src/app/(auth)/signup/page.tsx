@@ -8,10 +8,18 @@ import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { MessageSquare, CheckCircle } from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Lock,
+  Mail,
+  MessageCircle,
+  Shield,
+  User,
+  Users,
+  Zap,
+} from "lucide-react";
 
-// `useSearchParams` opts the component out of static prerendering
-// unless wrapped in Suspense — same pattern as /login.
 export default function SignupPage() {
   return (
     <Suspense fallback={null}>
@@ -22,11 +30,6 @@ export default function SignupPage() {
 
 function SignupPageInner() {
   const searchParams = useSearchParams();
-  // When the user lands here from `/join/<token>` we carry the
-  // invite token in the query so it survives the signup → email
-  // verification → redirect round-trip. `emailRedirectTo` below
-  // sends the verified user to /join/<token> so they land on the
-  // redeem step instead of being dropped on /dashboard.
   const inviteToken = searchParams.get("invite");
   const t = useTranslations("SignupPage");
 
@@ -42,71 +45,44 @@ function SignupPageInner() {
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-
-    if (password !== confirmPassword) {
-      setError(t("passwordsMismatch"));
-      return;
-    }
-
-    if (password.length < 6) {
-      setError(t("passwordTooShort"));
-      return;
-    }
-
+    if (password !== confirmPassword) { setError(t("passwordsMismatch")); return; }
+    if (password.length < 6) { setError(t("passwordTooShort")); return; }
     setLoading(true);
-
-    // Always name our own origin as the place the confirmation link
-    // returns to. Previously this was left unset unless an invite was
-    // involved, so Supabase fell back to its Site URL — which on a
-    // freshly-created or self-hosted project is `http://localhost:3000`
-    // (issue #595) — and even when the Site URL was right the link
-    // landed on `/` with an unexchanged `?code=`, so the user had to
-    // sign in again after verifying. /auth/callback exchanges the link
-    // for a session and forwards to `next` (issue #592). Supabase still
-    // has to allow this origin under Authentication → URL Configuration
-    // → Redirect URLs; see docs/auth-emails.md.
-    const next = inviteToken
-      ? `/join/${encodeURIComponent(inviteToken)}`
-      : "/dashboard";
+    const next = inviteToken ? `/join/${encodeURIComponent(inviteToken)}` : "/dashboard";
     const emailRedirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`;
-
     const { error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        data: {
-          full_name: fullName,
-        },
-        emailRedirectTo,
-      },
+      email, password,
+      options: { data: { full_name: fullName }, emailRedirectTo },
     });
-
-    if (error) {
-      setError(error.message);
-      setLoading(false);
-      return;
-    }
-
+    if (error) { setError(error.message); setLoading(false); return; }
     setSuccess(true);
     setLoading(false);
   };
+
+  const perks = [
+    { icon: MessageCircle, text: "Shared WhatsApp inbox for your team" },
+    { icon: Users, text: "Contacts, tags & custom fields" },
+    { icon: Zap, text: "No-code automations & broadcasts" },
+    { icon: Shield, text: "Secure, self-hosted, MIT licensed" },
+  ];
 
   if (success) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background px-4">
         <div className="w-full max-w-sm text-center">
-          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 mx-auto">
-            <CheckCircle className="h-7 w-7 text-primary" />
+          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl"
+            style={{ background: "linear-gradient(135deg, #075e54, #25d366)" }}>
+            <CheckCircle2 className="h-8 w-8 text-white" />
           </div>
           <h2 className="text-2xl font-bold text-foreground mb-2">{t("checkEmailTitle")}</h2>
-          <p className="text-muted-foreground text-sm mb-6">
+          <p className="text-muted-foreground text-sm mb-8">
             {t.rich("checkEmailDesc", {
               email,
-              strong: (chunks) => <span className="font-medium text-foreground">{chunks}</span>,
+              strong: (chunks) => <span className="font-semibold text-foreground">{chunks}</span>,
             })}
           </p>
           <Link href={inviteToken ? `/login?invite=${encodeURIComponent(inviteToken)}` : "/login"}>
-            <Button variant="outline" className="w-full h-11">
+            <Button variant="outline" className="w-full h-11 font-semibold">
               {t("backToSignIn")}
             </Button>
           </Link>
@@ -116,120 +92,166 @@ function SignupPageInner() {
   }
 
   return (
-    <div className="flex min-h-screen bg-background">
-      {/* Left branding panel */}
-      <div className="hidden lg:flex lg:w-1/2 flex-col justify-between bg-primary p-12">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20">
-            <MessageSquare className="h-5 w-5 text-white" />
-          </div>
-          <span className="text-xl font-bold text-white">WaCRM</span>
+    <div className="flex min-h-screen">
+      {/* Left — branding */}
+      <div className="hidden lg:flex lg:w-[45%] flex-col justify-between relative overflow-hidden"
+        style={{ background: "linear-gradient(135deg, #075e54 0%, #128c7e 50%, #25d366 100%)" }}>
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-white/5" />
+          <div className="absolute top-1/2 -left-32 h-64 w-64 rounded-full bg-white/5" />
+          <div className="absolute -bottom-16 right-16 h-48 w-48 rounded-full bg-white/5" />
         </div>
-        <div>
+
+        <div className="relative z-10 p-10">
+          <div className="flex items-center gap-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-sm">
+              <MessageCircle className="h-6 w-6 text-white" strokeWidth={2.5} />
+            </div>
+            <div>
+              <span className="text-xl font-bold text-white">WaCRM</span>
+              <p className="text-xs text-white/60">WhatsApp Business CRM</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="relative z-10 px-10 pb-4">
           <h1 className="text-4xl font-bold text-white leading-tight mb-4">
-            Start managing WhatsApp conversations like a pro
+            Start managing<br />conversations today.
           </h1>
-          <p className="text-white/70 text-lg">
+          <p className="text-white/70 text-base mb-10">
             Set up your shared inbox in minutes. No credit card required.
           </p>
+          <div className="space-y-3">
+            {perks.map(({ icon: Icon, text }) => (
+              <div key={text} className="flex items-center gap-3">
+                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/15">
+                  <Icon className="h-3.5 w-3.5 text-white" />
+                </div>
+                <span className="text-sm text-white/80">{text}</span>
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="flex gap-6 text-white/60 text-sm">
-          <span>✓ Free to self-host</span>
-          <span>✓ Full ownership</span>
-          <span>✓ Open source</span>
+
+        <div className="relative z-10 p-10 border-t border-white/10">
+          <div className="flex items-center gap-2">
+            <CheckCircle2 className="h-4 w-4 text-white/60" />
+            <span className="text-xs text-white/50">Free to self-host · Full ownership · Open source</span>
+          </div>
         </div>
       </div>
 
-      {/* Right form panel */}
-      <div className="flex flex-1 flex-col items-center justify-center px-6 py-12">
+      {/* Right — form */}
+      <div className="flex flex-1 flex-col items-center justify-center bg-background px-6 py-12">
         <div className="w-full max-w-sm">
-          <div className="flex items-center gap-2 mb-8 lg:hidden">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary">
-              <MessageSquare className="h-5 w-5 text-primary-foreground" />
+          <div className="flex items-center gap-2.5 mb-10 lg:hidden">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl"
+              style={{ background: "linear-gradient(135deg, #075e54, #25d366)" }}>
+              <MessageCircle className="h-5 w-5 text-white" strokeWidth={2.5} />
             </div>
-            <span className="text-lg font-bold text-foreground">WaCRM</span>
+            <div>
+              <span className="text-lg font-bold text-foreground">WaCRM</span>
+              <p className="text-xs text-muted-foreground">WhatsApp Business CRM</p>
+            </div>
           </div>
 
-          <h2 className="text-2xl font-bold text-foreground mb-1">
-            {inviteToken ? t("titleJoin") : t("title")}
-          </h2>
-          <p className="text-muted-foreground text-sm mb-8">
-            {inviteToken ? t("descJoin") : t("desc")}
-          </p>
+          <div className="mb-8">
+            <h2 className="text-2xl font-bold text-foreground mb-1">
+              {inviteToken ? t("titleJoin") : "Create your account"}
+            </h2>
+            <p className="text-muted-foreground text-sm">
+              {inviteToken ? t("descJoin") : "Get started with WaCRM for free"}
+            </p>
+          </div>
 
-          <form onSubmit={handleSignup} className="flex flex-col gap-4">
+          <form onSubmit={handleSignup} className="space-y-4">
             {error && (
-              <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+              <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
                 {error}
               </div>
             )}
 
-            <div className="flex flex-col gap-1.5">
+            <div className="space-y-1.5">
               <Label htmlFor="fullName" className="text-sm font-medium text-foreground">
                 {t("fullNameLabel")}
               </Label>
-              <Input
-                id="fullName"
-                type="text"
-                placeholder={t("fullNamePlaceholder")}
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-                required
-                className="h-11 border-border bg-background text-foreground placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-primary/20"
-              />
+              <div className="relative">
+                <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input
+                  id="fullName" type="text"
+                  placeholder={t("fullNamePlaceholder")}
+                  value={fullName} onChange={(e) => setFullName(e.target.value)}
+                  required
+                  className="h-11 pl-10 border-border bg-card focus-visible:border-primary focus-visible:ring-primary/20"
+                />
+              </div>
             </div>
 
-            <div className="flex flex-col gap-1.5">
+            <div className="space-y-1.5">
               <Label htmlFor="email" className="text-sm font-medium text-foreground">
                 {t("emailLabel")}
               </Label>
-              <Input
-                id="email"
-                type="email"
-                placeholder={t("emailPlaceholder")}
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                className="h-11 border-border bg-background text-foreground placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-primary/20"
-              />
+              <div className="relative">
+                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input
+                  id="email" type="email"
+                  placeholder={t("emailPlaceholder")}
+                  value={email} onChange={(e) => setEmail(e.target.value)}
+                  required
+                  className="h-11 pl-10 border-border bg-card focus-visible:border-primary focus-visible:ring-primary/20"
+                />
+              </div>
             </div>
 
-            <div className="flex flex-col gap-1.5">
+            <div className="space-y-1.5">
               <Label htmlFor="password" className="text-sm font-medium text-foreground">
                 {t("passwordLabel")}
               </Label>
-              <Input
-                id="password"
-                type="password"
-                placeholder={t("passwordPlaceholder")}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                className="h-11 border-border bg-background text-foreground placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-primary/20"
-              />
+              <div className="relative">
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input
+                  id="password" type="password"
+                  placeholder={t("passwordPlaceholder")}
+                  value={password} onChange={(e) => setPassword(e.target.value)}
+                  required
+                  className="h-11 pl-10 border-border bg-card focus-visible:border-primary focus-visible:ring-primary/20"
+                />
+              </div>
             </div>
 
-            <div className="flex flex-col gap-1.5">
+            <div className="space-y-1.5">
               <Label htmlFor="confirmPassword" className="text-sm font-medium text-foreground">
                 {t("confirmPasswordLabel")}
               </Label>
-              <Input
-                id="confirmPassword"
-                type="password"
-                placeholder={t("confirmPasswordPlaceholder")}
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                required
-                className="h-11 border-border bg-background text-foreground placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-primary/20"
-              />
+              <div className="relative">
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input
+                  id="confirmPassword" type="password"
+                  placeholder={t("confirmPasswordPlaceholder")}
+                  value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)}
+                  required
+                  className="h-11 pl-10 border-border bg-card focus-visible:border-primary focus-visible:ring-primary/20"
+                />
+              </div>
             </div>
 
             <Button
               type="submit"
               disabled={loading}
-              className="mt-1 h-11 w-full bg-primary text-primary-foreground hover:bg-primary/90 font-semibold disabled:opacity-50"
+              className="mt-2 h-11 w-full font-semibold text-sm gap-2 disabled:opacity-50"
+              style={{ background: "linear-gradient(135deg, #075e54, #25d366)" }}
             >
-              {loading ? t("creating") : t("submit")}
+              {loading ? (
+                <span className="flex items-center gap-2">
+                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                  {t("creating")}
+                </span>
+              ) : (
+                <span className="flex items-center gap-2">
+                  {t("submit")}
+                  <ArrowRight className="h-4 w-4" />
+                </span>
+              )}
             </Button>
           </form>
 
@@ -237,7 +259,7 @@ function SignupPageInner() {
             {t("haveAccount")}{" "}
             <Link
               href={inviteToken ? `/login?invite=${encodeURIComponent(inviteToken)}` : "/login"}
-              className="font-medium text-primary hover:text-primary/80"
+              className="font-semibold text-primary hover:text-primary/80"
             >
               {t("signIn")}
             </Link>

@@ -142,7 +142,7 @@ function DashboardPageInner() {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="mx-auto w-full max-w-[1600px] space-y-6 pb-8">
       <OverviewHeader
         data={data}
         now={now}
@@ -158,15 +158,23 @@ function DashboardPageInner() {
           <AttentionRow data={data} now={now} onlineCount={onlineCount} />
           <KpiRow data={data} currency={defaultCurrency} />
 
-          <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
-            <MessageVolumeCard data={data} />
-            <ReplyQueueCard data={data} now={now} />
+          <div className="grid grid-cols-1 items-stretch gap-5 xl:grid-cols-12">
+            <div className="xl:col-span-8">
+              <MessageVolumeCard data={data} />
+            </div>
+            <div className="xl:col-span-4">
+              <ReplyQueueCard data={data} now={now} />
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 2xl:grid-cols-3">
-            <PipelineCard data={data} currency={defaultCurrency} />
-            <TeamCard data={data} now={now} />
-            <div className="lg:col-span-2 2xl:col-span-1">
+          <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-2 2xl:grid-cols-12">
+            <div className="2xl:col-span-5">
+              <PipelineCard data={data} currency={defaultCurrency} />
+            </div>
+            <div className="2xl:col-span-4">
+              <TeamCard data={data} now={now} />
+            </div>
+            <div className="lg:col-span-2 2xl:col-span-3">
               <CampaignsCard data={data} />
             </div>
           </div>

@@ -67,51 +67,77 @@ export function OverviewHeader({
     else context = t('contextClear')
   }
 
+  const statusDot =
+    !data || needsSetup(data.setup)
+      ? 'bg-amber-300'
+      : data.attention.waitingOverTarget > 0
+        ? 'bg-rose-300'
+        : data.attention.waiting > 0
+          ? 'bg-amber-300'
+          : 'bg-emerald-300'
+
   return (
-    <div className="flex flex-wrap items-end justify-between gap-4">
-      <div className="min-w-0">
-        {data ? (
-          <>
-            <h2 className="text-xl font-semibold tracking-tight text-foreground">
-              {firstName
-                ? t(`greeting.${partOfDay(new Date(now))}`, { name: firstName })
-                : t(`greetingNoName.${partOfDay(new Date(now))}`)}
-            </h2>
-            <p className="mt-1 text-sm text-muted-foreground">{context}</p>
-          </>
-        ) : (
-          <>
-            <Skeleton className="h-6 w-56" />
-            <Skeleton className="mt-2 h-4 w-80" />
-          </>
-        )}
-      </div>
-      <div className="flex flex-wrap items-center gap-2">
-        <WhatsAppHealthChip />
-        <Tabs value={String(range)} onValueChange={(v) => onRangeChange(Number(v) as OverviewRange)}>
-          <TabsList aria-label={t('rangeLabel')}>
-            {OVERVIEW_RANGES.map((r) => (
-              <TabsTrigger key={r} value={String(r)} className="px-2.5 text-xs">
-                {t(`range.${r}`)}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </Tabs>
-        <DropdownMenu>
-          <DropdownMenuTrigger className={buttonVariants({ size: 'sm' })}>
-            <Plus aria-hidden />
-            {t('new')}
-            <ChevronDown className="opacity-70" aria-hidden />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-48">
-            {NEW_ITEMS.map(({ key, href, icon: Icon }) => (
-              <DropdownMenuItem key={key} onClick={() => router.push(href)}>
-                <Icon aria-hidden />
-                {t(key)}
-              </DropdownMenuItem>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
+    <div className="relative isolate overflow-hidden rounded-2xl bg-gradient-to-br from-[#073b32] via-[#075e4c] to-[#08775b] px-5 py-5 text-white shadow-[0_16px_40px_rgba(4,75,56,0.2)] sm:px-7 sm:py-6">
+      <div className="pointer-events-none absolute -right-10 -top-24 -z-10 size-72 rounded-full border border-white/10 bg-white/[0.04]" />
+      <div className="pointer-events-none absolute -bottom-36 right-[18%] -z-10 size-64 rounded-full border border-white/[0.08]" />
+      <div className="flex flex-col gap-5 2xl:flex-row 2xl:items-center 2xl:justify-between">
+        <div className="min-w-0">
+          {data ? (
+            <>
+              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-emerald-100/70">
+                {t(`range.${range}`)}
+              </p>
+              <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-[30px]">
+                {firstName
+                  ? t(`greeting.${partOfDay(new Date(now))}`, { name: firstName })
+                  : t(`greetingNoName.${partOfDay(new Date(now))}`)}
+              </h2>
+              <p className="mt-2 flex items-center gap-2 text-sm text-emerald-50/80">
+                <span className={`size-2 shrink-0 rounded-full ${statusDot} shadow-[0_0_12px_currentColor]`} aria-hidden />
+                {context}
+              </p>
+            </>
+          ) : (
+            <>
+              <Skeleton className="h-3 w-24 bg-white/15" />
+              <Skeleton className="mt-3 h-8 w-56 bg-white/15" />
+              <Skeleton className="mt-2 h-4 w-80 bg-white/15" />
+            </>
+          )}
+        </div>
+        <div className="flex flex-wrap items-center gap-2 2xl:justify-end">
+          <div className="rounded-lg border border-white/15 bg-white/10 p-1">
+            <Tabs value={String(range)} onValueChange={(v) => onRangeChange(Number(v) as OverviewRange)}>
+              <TabsList aria-label={t('rangeLabel')} className="bg-transparent">
+                {OVERVIEW_RANGES.map((r) => (
+                  <TabsTrigger
+                    key={r}
+                    value={String(r)}
+                    className="px-2.5 text-xs text-white/70 hover:text-white data-active:bg-white data-active:text-emerald-950"
+                  >
+                    {t(`range.${r}`)}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+            </Tabs>
+          </div>
+          <WhatsAppHealthChip />
+          <DropdownMenu>
+            <DropdownMenuTrigger className={buttonVariants({ size: 'sm', variant: 'secondary' })}>
+              <Plus aria-hidden />
+              {t('new')}
+              <ChevronDown className="opacity-70" aria-hidden />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-48">
+              {NEW_ITEMS.map(({ key, href, icon: Icon }) => (
+                <DropdownMenuItem key={key} onClick={() => router.push(href)}>
+                  <Icon aria-hidden />
+                  {t(key)}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
       </div>
     </div>
   )
